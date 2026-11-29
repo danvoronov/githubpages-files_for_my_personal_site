@@ -9,7 +9,7 @@
   {% set siteTitle = ((pageTitle | htmlEscape | safe) ~ " | " ~ site.name) if pageTitle else site.name %}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ siteTitle }}</title>
+  <title{% if englishTitle %} data-i18n-en="{{ (englishTitle ~ ' | ' ~ site.name) | htmlEscape | safe }}"{% endif %}>{{ siteTitle }}</title>
   <meta name="description" content="{{ pageDescription | htmlEscape | safe }}">
 
   <!-- Open Graph / Facebook / Slack / Discord -->
@@ -40,8 +40,10 @@
   <link href="/ru/dan-wpdata/themes/dan-kiev-ua/styles/default.css" rel="stylesheet" type="text/css" />
   <link href="/ru/dan-wpdata/themes/dan-kiev-ua/custom.css" rel="stylesheet" type="text/css" />
   <link rel="stylesheet" href="/updates/styles.css">
+  <script src="/updates/language.js" defer></script>
 </head>
 <body class="custom">
+  <button id="langToggle" type="button" aria-label="Switch language to English">EN</button>
   <div id="page-background"></div>
   <div id="page-content">
     <div id="wrap">

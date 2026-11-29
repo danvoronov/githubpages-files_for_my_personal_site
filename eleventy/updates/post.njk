@@ -9,18 +9,18 @@ permalink: "{{ post.outputPath }}"
 {% macro shareButtons(url, title) %}
 <span class="share-buttons">
   <a class="share-btn share-btn--x"
-     href="https://twitter.com/intent/tweet?url={{ url | urlencode }}&text={{ title | urlencode }}">Поділитися в X</a>
+     href="https://twitter.com/intent/tweet?url={{ url | urlencode }}&text={{ title | urlencode }}" data-i18n-en="Share on X">Поділитися в X</a>
   <a class="share-btn share-btn--telegram"
-     href="https://t.me/share/url?url={{ url | urlencode }}&text={{ title | urlencode }}">Поділитися в Telegram</a>
+     href="https://t.me/share/url?url={{ url | urlencode }}&text={{ title | urlencode }}" data-i18n-en="Share on Telegram">Поділитися в Telegram</a>
   <a class="share-btn share-btn--facebook"
-     href="https://www.facebook.com/sharer/sharer.php?u={{ url | urlencode }}">Поділитися в Facebook</a>
+     href="https://www.facebook.com/sharer/sharer.php?u={{ url | urlencode }}" data-i18n-en="Share on Facebook">Поділитися в Facebook</a>
 </span>
 {% endmacro %}
 <p class="updates-post-nav">
   <span class="updates-post-nav__links">
-    <a href="/updates/" data-esc-back class="updates-link"><b>&lt; назад до списку (ESC)</b></a>
+    <a href="/updates/" data-esc-back class="updates-link"><b data-i18n-en="&lt; back to list (ESC)">&lt; назад до списку (ESC)</b></a>
     <span class="updates-muted"> | </span>
-    <a href="/updates/search/" class="updates-link">&#x2315; Пошук</a>
+    <a href="/updates/search/" class="updates-link" data-i18n-en="&#x2315; Search">&#x2315; Пошук</a>
   </span>
   <time datetime="{{ post.date }}">{{ post.date | readableDateTime | safe }}</time>
 </p>
@@ -39,9 +39,9 @@ permalink: "{{ post.outputPath }}"
 </p>
 {% if post.prevPost %}
 <p class="updates-prev-post">
-  Попередній запис: <a href="{{ post.prevPost.url }}" class="updates-link">{{ post.prevPost.title }}</a> <span class="updates-prev-date">({{ post.prevPost.date | readableDateTime | safe }})</span>
+  <span data-i18n-en="Previous post:">Попередній запис:</span> <a href="{{ post.prevPost.url }}" class="updates-link">{{ post.prevPost.title }}</a> <span class="updates-prev-date">({{ post.prevPost.date | readableDateTime | safe }})</span>
 </p>
 {% endif %}
 <p class="updates-rss-footer">
-  Підписатися на оновлення через <a href="/updates/feed.xml" class="rss-link">RSS-стрічку</a>.
+  <span data-i18n-en="Subscribe to updates via">Підписатися на оновлення через</span> <a href="/updates/feed.xml" class="rss-link" data-i18n-en="RSS feed">RSS-стрічку</a>.
 </p>

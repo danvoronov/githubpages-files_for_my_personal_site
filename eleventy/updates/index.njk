@@ -7,23 +7,24 @@ pagination:
 permalink: "{% if pagination.pageNumber == 0 %}updates/index.html{% else %}updates/page/{{ pagination.pageNumber + 1 }}/index.html{% endif %}"
 eleventyComputed:
   title: "{% if pagination.pageNumber == 0 %}Оновлення{% else %}Оновлення — Сторінка {{ pagination.pageNumber + 1 }}{% endif %}"
+  englishTitle: "{% if pagination.pageNumber == 0 %}Updates{% else %}Updates — Page {{ pagination.pageNumber + 1 }}{% endif %}"
   description: "{{ site.updatesDescription }}"
 ---
 {% macro paginationLinks(pagination) %}
   {% if pagination.href.previous %}
-  <a href="{{ pagination.href.previous }}" class="updates-link">&lt; Новіші</a>
+  <a href="{{ pagination.href.previous }}" class="updates-link" data-i18n-en="&lt; Newer">&lt; Новіші</a>
   {% endif %}
   {% if pagination.href.previous and pagination.href.next %}
   <span class="updates-muted"> | </span>
   {% endif %}
   {% if pagination.href.next %}
-  <a href="{{ pagination.href.next }}" class="updates-link">Старіші &gt;</a>
+  <a href="{{ pagination.href.next }}" class="updates-link" data-i18n-en="Older &gt;">Старіші &gt;</a>
   {% endif %}
-  <span class="updates-muted"> | Сторінка {{ pagination.pageNumber + 1 }} з {{ pagination.pages.length }}</span>
+  <span class="updates-muted" data-i18n-en=" | Page {{ pagination.pageNumber + 1 }} of {{ pagination.pages.length }}"> | Сторінка {{ pagination.pageNumber + 1 }} з {{ pagination.pages.length }}</span>
 {% endmacro %}
 
 <div class="updates-post-nav updates-post-nav--index">
-  <span><a href="/" data-esc-back class="updates-link"><b>&lt; назад (ESC)</b></a> | <a href="/updates/search/" class="updates-link">&#x2315; Пошук по архіву</a></span>
+  <span><a href="/" data-esc-back class="updates-link"><b data-i18n-en="&lt; back (ESC)">&lt; назад (ESC)</b></a> | <a href="/updates/search/" class="updates-link" data-i18n-en="&#x2315; Search archive">&#x2315; Пошук по архіву</a></span>
   {% if pagination.href.previous or pagination.href.next %}
   <span>
     {{ paginationLinks(pagination) }}
@@ -32,7 +33,7 @@ eleventyComputed:
 </div>
 
 <div class="updates-index-content">
-  <p class="updates-text">{{ updates | length }} записів · <a href="/updates/feed.xml" class="rss-link">RSS-стрічка</a></p>
+  <p class="updates-text"><span data-i18n-en="{{ updates | length }} posts">{{ updates | length }} записів</span> · <a href="/updates/feed.xml" class="rss-link" data-i18n-en="RSS feed">RSS-стрічка</a></p>
 
   {% set totalPosts = updates | length %}
   {% set pageStart = totalPosts - (pagination.pageNumber * pagination.size) %}
@@ -48,7 +49,7 @@ eleventyComputed:
     {% if postYear != prevYear %}
     <li class="updates-index-year">{{ postYear }}</li>
     {% endif %}
-    <li class="updates-index-item{% if prevPost and postMonth != prevMonth %} updates-index-item--new-month{% endif %}">
+    <li class="updates-index-item{% if pagination.pageNumber == 0 and loop.index <= 10 %} updates-index-item--recent{% endif %}{% if prevPost and postMonth != prevMonth %} updates-index-item--new-month{% endif %}">
       <div class="updates-index-row">
         <span class="updates-index-number">{{ globalIndex }}</span>
         <span class="updates-index-separator" aria-hidden="true">&nbsp;</span>

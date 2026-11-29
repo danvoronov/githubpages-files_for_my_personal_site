@@ -3,6 +3,7 @@
   const status = document.getElementById("updates-search-status");
   const resultsRoot = document.getElementById("updates-search-results");
   const resultLimit = 60;
+  const text = (uk, en) => window.updatesI18n?.text(uk, en) ?? uk;
 
   if (!input || !status || !resultsRoot) {
     return;
@@ -50,13 +51,15 @@
   function renderResults(items, query, total = 0) {
     if (!items.length) {
       resultsRoot.innerHTML = "";
-      status.textContent = query ? "Нічого не знайдено." : "Введіть текст для пошуку по архіву.";
+      status.textContent = query
+        ? text("Нічого не знайдено.", "No results found.")
+        : text("Введіть текст для пошуку по архіву.", "Enter text to search the archive.");
       return;
     }
 
-    const count = `Знайдено записів: ${total}.`;
+    const count = text(`Знайдено записів: ${total}.`, `Posts found: ${total}.`);
     status.textContent = total > items.length
-      ? `${count} Показано перші ${items.length}.`
+      ? `${count} ${text(`Показано перші ${items.length}.`, `Showing the first ${items.length}.`)}`
       : count;
     resultsRoot.innerHTML = items
       .map(
@@ -64,11 +67,11 @@
           <article class="update-card">
             <div class="update-card__meta">
               <time datetime="${escapeHtml(post.date)}">${escapeHtml(post.date.slice(0, 10))}</time>
-              <span>${escapeHtml(post.mediaKind || "опубліковано")}</span>
+              <span>${escapeHtml(post.mediaKind || text("опубліковано", "published"))}</span>
             </div>
             <h2><a href="${escapeHtml(post.url)}">${escapeHtml(post.title)}</a></h2>
             <p>${escapeHtml(post.excerpt || "")}</p>
-            <a class="update-card__link" href="${escapeHtml(post.url)}">Читати далі</a>
+            <a class="update-card__link" href="${escapeHtml(post.url)}">${text("Читати далі", "Read more")}</a>
           </article>
         `
       )
@@ -76,6 +79,17 @@
   }
 
   let searchIndex = [];
+  let indexState = "loading";
+  function showIndexStatus() {
+    status.textContent = indexState === "error"
+      ? text("Не вдалося завантажити індекс пошуку.", "Could not load the search index.")
+      : text("Завантаження індексу...", "Loading index...");
+  }
+  document.addEventListener("updates:languagechange", () => {
+    if (indexState === "ready") runSearch(input.value);
+    else showIndexStatus();
+  });
+  showIndexStatus();
 
   try {
     const response = await fetch("/updates/search.json");
@@ -83,9 +97,11 @@
     searchIndex = await response.json();
     if (!Array.isArray(searchIndex)) throw new Error("Unexpected search index format");
   } catch (_error) {
-    status.textContent = "Не вдалося завантажити індекс пошуку.";
+    indexState = "error";
+    showIndexStatus();
     return;
   }
+  indexState = "ready";
 
   const initialQuery = new URLSearchParams(window.location.search).get("q") || "";
   input.value = initialQuery;
@@ -127,7 +143,6 @@
     runSearch(nextQuery);
   });
 
-  status.textContent = "Введіть текст для пошуку по архіву.";
   runSearch(initialQuery);
 })();
 

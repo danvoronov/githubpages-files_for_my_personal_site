@@ -156,6 +156,67 @@ async function checkUpdates(page, baseUrl) {
   console.log("Checked Updates styles, published link attributes, and Escape navigation.");
 }
 
+async function checkUpdatesLanguage(page, baseUrl) {
+  await page.goto(baseUrl + "/");
+  await page.evaluate(() => localStorage.setItem("lang", "uk"));
+  await page.goto(baseUrl + "/updates/");
+  const toggle = page.locator("#langToggle");
+  assert.equal(await page.locator("html").getAttribute("lang"), "uk");
+  assert.equal(await toggle.innerText(), "EN");
+  const titles = await page.locator(".updates-index-row > a").allTextContents();
+  assert.equal(await page.locator(".updates-index-item--recent").count(), 10);
+  const sizes = await page.locator(".updates-index-row > a").evaluateAll((links) =>
+    links.map((link) => parseFloat(getComputedStyle(link).fontSize)));
+  assert.ok(sizes.length > 10);
+  for (const size of sizes.slice(0, 10)) assert.ok(Math.abs(size - sizes[10] - 8 / 3) < 0.01);
+  for (const size of sizes.slice(10)) assert.equal(size, sizes[10]);
+
+  await toggle.click();
+  assert.equal(await page.locator("html").getAttribute("lang"), "en");
+  assert.equal(await toggle.innerText(), "UA");
+  assert.equal(await page.evaluate(() => localStorage.getItem("lang")), "en");
+  assert.ok((await page.title()).startsWith("Updates |"));
+  assert.deepEqual(await page.locator(".updates-index-row > a").allTextContents(), titles);
+  await page.reload();
+  assert.equal(await page.locator("html").getAttribute("lang"), "en");
+  assert.equal(await page.locator(".rss-link").innerText(), "RSS feed");
+  const box = await toggle.boundingBox();
+  const viewport = page.viewportSize();
+  assert.ok(box && box.y === 12 && Math.abs(box.x + box.width - viewport.width + 12) < 1);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+
+  await page.goto(baseUrl + "/updates/page/2/");
+  assert.equal(await page.locator(".updates-index-item--recent").count(), 0);
+  assert.ok((await page.title()).startsWith("Updates — Page 2 |"));
+  await page.goto(baseUrl + "/updates/2019-05-21-17-39/");
+  const content = await page.locator(".prose").innerHTML();
+  assert.equal(await page.locator(".share-btn--telegram").innerText(), "Share on Telegram");
+  await toggle.click();
+  assert.equal(await page.locator(".share-btn--telegram").innerText(), "Поділитися в Telegram");
+  assert.equal(await page.locator(".prose").innerHTML(), content);
+
+  await page.goto(baseUrl + "/updates/search/?q=AI");
+  await page.locator(".update-card").first().waitFor();
+  const queryUrl = page.url();
+  assert.ok((await page.locator("#updates-search-status").innerText()).startsWith("Знайдено записів:"));
+  await toggle.click();
+  assert.ok((await page.locator("#updates-search-status").innerText()).startsWith("Posts found:"));
+  assert.equal(await page.locator(".update-card__link").first().innerText(), "Read more");
+  assert.equal(await page.locator("#updates-search-input").inputValue(), "AI");
+  assert.equal(page.url(), queryUrl);
+  assert.ok((await page.locator("#updates-search-input").getAttribute("placeholder")).startsWith("e.g."));
+  await page.locator("#updates-search-input").fill("no-match-for-language-check-5719");
+  assert.equal(await page.locator("#updates-search-status").innerText(), "No results found.");
+  await toggle.click();
+  assert.equal(await page.locator("#updates-search-status").innerText(), "Нічого не знайдено.");
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(baseUrl + "/updates/");
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  await page.setViewportSize(viewport);
+  console.log("Checked latest ten font sizes, Updates translations, search, and shared language persistence.");
+}
+
 async function checkStudied(page, baseUrl) {
   await page.goto(baseUrl + "/studied/");
   const category = page.locator("#category-filter");
@@ -235,6 +296,7 @@ async function checkInChromium() {
       ? route.continue() : route.abort());
     await checkRss(page);
     await checkUpdates(page, baseUrl);
+    await checkUpdatesLanguage(page, baseUrl);
     await checkStudied(page, baseUrl);
     await checkRepairedLinks(page, baseUrl);
   } finally {

@@ -67,6 +67,7 @@ module.exports = function (eleventyConfig) {
     "eleventy/static/updates.css": "updates/styles.css"
   });
   eleventyConfig.addPassthroughCopy({
+    "eleventy/static/updates-language.js": "updates/language.js",
     "eleventy/static/updates-search.js": "updates/search.js",
     "eleventy/static/updates-navigation.js": "updates/navigation.js"
   });
