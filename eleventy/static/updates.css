@@ -27,7 +27,7 @@ body.custom {
 
 #wrap {
   box-sizing: border-box;
-  padding: 52px 0 36px;
+  padding: 0 0 36px;
 }
 
 #langToggle {
@@ -366,7 +366,7 @@ a[href*="/feed.xml"]:hover,
 
 @media (max-width: 720px) {
   #wrap {
-    padding: 52px 0 24px;
+    padding: 0 0 24px;
   }
 
   #content.updates-shell {
