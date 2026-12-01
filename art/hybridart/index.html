@@ -9,8 +9,11 @@
       a { color: black; }
       img { max-width: 100%; height: auto; }
     </style>
+    <link rel="stylesheet" href="../language.css">
+    <script src="../translations.js" defer></script>
+    <script src="../language.js" defer></script>
   </head>
-  <body style="padding: 0; margin: 30px;">
+  <body data-art-page="hybridart" style="padding: 0; margin: 30px;">
     <div style="margin: auto; min-height: 520px; width: 885px; background-color: white; border: 10px solid #e5950c; padding: 30px;">
       <a class="back" href="../" style="color: #DD4723">&lt; back</a>
       <span id="navlinks" style="padding-left: 160px;">
@@ -148,138 +151,6 @@
       </section>
     </div>
 
-    <script>
-      (function(){
-        const getLang = () => localStorage.getItem('lang') || 'en';
-        const T = {
-          en: {
-            title: 'ARTWORKS / Interdisciplinary Art | Dan Voronov',
-            back: '< back',
-            nav: '<a href="../early/" style="color: #DD4723;">early</a> &nbsp;|&nbsp; <a href="../film/" style="color: #DD4723;">film</a> &nbsp;|&nbsp; <a href="../theater/" style="color: #DD4723;">theater</a> &nbsp;|&nbsp; <a href="../music/" style="color: #DD4723;">music</a> &nbsp;|&nbsp; <a href="../butoh/" style="color: #DD4723;">butoh</a> &nbsp;|&nbsp; <a href="../performance/" style="color: #DD4723;">performance</a> &nbsp;|&nbsp; <a href="../hybridart/" style="color: #DD4723;">interdisciplinary</a>',
-            mainTitle: 'Interdisciplinary Art Projects',
-            sec1_title: 'Contemporary ritual room',
-            sec1_desc: 'Summer <b>2019</b>. I created a system of symbols and used it to paint “ritual” graffiti on the top floor of an unfinished psychiatric hospital.',
-            sec2_title: 'Interactive online drama: "In the homeless world"',
-            sec2_p1: '<b>2026</b>. Online interactive play: <a href="https://apps.danvoronov.com/unhoused/" target="_blank" rel="noopener"><b>https://apps.danvoronov.com/unhoused/</b></a>. An interactive documentary drama where four characters meet around a campfire in the forest at night and share their stories about life without a home.',
-            sec2_p2: 'Spring <b>2019</b>. A Telegram bot reading of a play I created with Julia Gonchar (see <a href="../theater/">the theater page</a>). I made four bots that acted out our play in real time in a public chat each day. When they finished, the text “burned away.”',
-            sec2_p3: 'You can find details <a class="markup--anchor markup--blockquote-anchor" href="https://medium.com/@dan.voronov/telegram-%D0%B1%D0%BE%D1%82%D1%8B-%D1%87%D0%B8%D1%82%D0%B0%D1%8E%D1%82-%D0%BF%D1%8C%D0%B5%D1%81%D1%83-%D0%B0%D1%80%D1%82-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82-ac7ebd48caa" target="_blank" rel="noopener" style="color: black;">in the article (Russian)</a>.',
-            sec3_title: 'Web art and installation "Chuttya"',
-            sec3_p1: 'Summer <b>2018</b>. I took part in "<a href="http://soshenko33.tumblr.com/tagged/summer-architectural-school" target="_blank">Summer architecture school at Soshenko 33</a>" and used media to capture the spirit of the house.',
-            sec3_p2: 'One of my topics was #between, so I found it interesting to draw attention to doors. Closed doors.<br>',
-            sec3_p3: 'The web address of the project is <a class="markup--anchor markup--p-anchor" href="http://danvoronov.com/prj/soshenko33/" target="_blank" rel="nofollow noopener" style="color: black;">http://danvoronov.com/prj/soshenko33/</a><br>',
-            sec3_bq: '<br>You can read details <a class="markup--anchor markup--blockquote-anchor" href="https://medium.com/@dan.voronov/%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0-%D1%87%D1%83%D1%82%D1%82%D1%8F-20290ce8a201" target="_blank" rel="noopener" style="color: black;">in the article (Russian)</a>.<br><br>',
-            sec4_title: 'Makes me happy',
-            sec4_tagline: '<em>An interactive theater project about finding what brings us joy in everyday life.</em>',
-            sec4_p1: '<b>2016 spring to autumn</b>. I asked people on Facebook, including my friends, to send me pieces about what made them happy. I also asked them to add titles of their favorite songs.<br>',
-            sec4_p2: 'We used 9 stories by Oleksandra Kosmі, Svit in, Ott, Julia Gonchar, D, z-nova, Alice Kino, Dan Voronov, Julia Solnechna.<br>In addition to these texts I added excerpts from books on positive psychology.',
-            sec4_p3: 'We made three performances with the support of <strong class="markup--strong markup--p-strong"><a href="https://www.instagram.com/postplaytheater/" target="_blank">PostPlayTheater</a> (Kyiv)</strong> and actors (Galina Dzhikaeva, Oleg Shurigin) and independent actors (Olya Proskura, Natalia Zagasheva).<br>',
-            sec4_p5: 'Facebook public "Makes me happy" <a class="markup--anchor markup--p-anchor" href="https://www.facebook.com/menya.raduet.project/" target="_blank" rel="noopener nofollow" style="color: black;">facebook.com/menya.raduet.project</a> with posts on positive-position themes was online part of the project.',
-            sec4_bq: 'Video record <a class="markup--anchor markup--blockquote-anchor" href="https://www.youtube.com/playlist?list=PLDCtcGu_t8_2NAf5527jsGiE1IAxcZfsP&amp;fbclid=IwAR0InsD17Pn7Gh2rTCHtSwx9l1vXROpQCk8BE3uby51bXaMD7ceaN_cgED4" target="_blank" rel="nofollow noopener" style="color: black;">is available on YouTube</a>.'
-          },
-          uk: {
-            title: 'ARTWORKS / Міждисциплінарне мистецтво | Dan Voronov',
-            back: '< назад',
-            nav: '<a href="../early/" style="color: #DD4723;">раннє</a> &nbsp;|&nbsp; <a href="../film/" style="color: #DD4723;">кіно</a> &nbsp;|&nbsp; <a href="../theater/" style="color: #DD4723;">театр</a> &nbsp;|&nbsp; <a href="../music/" style="color: #DD4723;">музика</a> &nbsp;|&nbsp; <a href="../butoh/" style="color: #DD4723;">буто</a> &nbsp;|&nbsp; <a href="../performance/" style="color: #DD4723;">перформанс</a> &nbsp;|&nbsp; <a href="../hybridart/" style="color: #DD4723;">міждисциплінарне</a>',
-            mainTitle: 'Міждисциплінарні арт-проєкти',
-            sec1_title: 'Сучасна ритуальна кімната',
-            sec1_desc: 'Літо <b>2019</b>. Я створив систему символів і намалював за нею «ритуальне» графіті. Це недобудований корпус лікарні для психічнохворих. Останній поверх.',
-            sec2_title: 'Інтерактивна онлайн-драматургія: «У світі бездомних»',
-            sec2_p1: '<b>2026</b>. Інтерактивна онлайн-п\'єса: <a href="https://apps.danvoronov.com/unhoused/" target="_blank" rel="noopener"><b>https://apps.danvoronov.com/unhoused/</b></a>. Інтерактивна документальна драма, де четверо персонажів зустрічаються вночі біля багаття й діляться своїми історіями життя без дому.',
-            sec2_p2: 'Весна <b>2019</b>. Читання Telegram-ботами п\'єси «У світі бездомних» («У світі бомжів»). Я переосмислив наш драматургічний проєкт із Юлею Гончар (див. <a href="../theater/">сторінку театру</a>). Створив 4 ботів, які стали «акторами» й щодня «читали» нашу п\'єсу в публічному чаті в реальному часі. Коли вони закінчували, весь текст «згорав».',
-            sec2_p3: 'Подробиці <a class="markup--anchor markup--blockquote-anchor" href="https://medium.com/@dan.voronov/telegram-%D0%B1%D0%BE%D1%82%D1%8B-%D1%87%D0%B8%D1%82%D0%B0%D1%8E%D1%82-%D0%BF%D1%8C%D0%B5%D1%81%D1%83-%D0%B0%D1%80%D1%82-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82-ac7ebd48caa" target="_blank" rel="noopener" style="color: black;">у статті на Medium (рос.)</a>.',
-            sec3_title: 'Веб-арт та інсталяція «Чуття»',
-            sec3_p1: 'У цьому проєкті літа <b>2018</b> року я поєднав і розширив те, чого навчився, створюючи електромузику на польових записах.',
-            sec3_p2: 'У мережі за адресою <a href="http://danvoronov.com/prj/soshenko33/" target="_blank" rel="noopener">http://danvoronov.com/prj/soshenko33/</a> під керівництвом менторів «Літньої Архітектурної Школи Сошенко 33» я створив медіа-зліпок «духу» даного нам для вивчення будинку-художніх майстерень на <b>Сошенко 33</b>, Київ.',
-            sec3_p3: 'Однією з моїх тем було #поміж, тому мені видалося цікавим привернути увагу до дверей. Зачинених дверей.<br>',
-            sec3_bq: '<br>Подробиці проєкту <a class="markup--anchor markup--blockquote-anchor" href="https://medium.com/@dan.voronov/%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0-%D1%87%D1%83%D1%82%D1%82%D1%8F-20290ce8a201" target="_blank" rel="noopener" style="color: black;">у статті на Medium (рос.)</a>.<br><br>',
-            sec4_title: '«Мене тішить»',
-            sec4_tagline: '<em>Інтерактивний театральний проєкт, метою якого є пошук найкращих і позитивних проявів життя навколо нас.</em>',
-            sec4_p1: '<b>2016 весна–осінь</b>. Запропонував усім охочим через фейсбук та особисто моїм друзям-драматургам надіслати тексти про те, що їх тішить, підписавши їх назвами музичних композицій, які приносять радість.<br>',
-            sec4_p2: 'Автори 9 історій: Олександра Космі, Svit, Отта, Юля Гончар, Д, z-nova, Аліс Кіно, Дан Воронов, Юля Сонячна.<br>Окрім надісланих текстів, використовувалися цитати з книг із позитивної психології.',
-            sec4_p3: 'За підтримки <strong class="markup--strong markup--p-strong"><a href="https://www.instagram.com/postplaytheater/" target="_blank">PostPlayТеатр, Київ</a></strong> та за участі акторів (Галина Джикаєва, Олег Шуригін) і запрошених мною (Оля Проскура, Наталія Загашева) відбулося три покази.<br>',
-            sec4_p5: 'Частиною проєкту були дописи у пабліку проєкту на fb <a class="markup--anchor markup--p-anchor" href="https://www.facebook.com/menya.raduet.project/" target="_blank" rel="noopener nofollow" style="color: black;">facebook.com/menya.raduet.project</a> про виступи на теми користі позитивної позиції.',
-            sec4_bq: 'Відеозапис третього показу <a class="markup--anchor markup--blockquote-anchor" href="https://www.youtube.com/playlist?list=PLDCtcGu_t8_2NAf5527jsGiE1IAxcZfsP&amp;fbclid=IwAR0InsD17Pn7Gh2rTCHtSwx9l1vXROpQCk8BE3uby51bXaMD7ceaN_cgED4" target="_blank" rel="nofollow noopener" style="color: black;">доступний на YouTube</a>.'
-          }
-        };
-
-        function applyLang(lang) {
-          const t = T[lang] || T.en;
-          document.title = t.title;
-          document.documentElement.lang = (lang === 'uk') ? 'uk' : 'en';
-          document.querySelectorAll('a.back').forEach(function(el){ el.innerHTML = '<b>' + t.back + '</b>'; });
-          const nav1 = document.getElementById('navlinks');
-          if(nav1) nav1.innerHTML = t.nav;
-          const nav2 = document.getElementById('bottomnavlinks');
-          if(nav2) nav2.innerHTML = t.nav;
-          
-          const setHtml = (id, val) => { const el = document.getElementById(id); if(el && val !== undefined) el.innerHTML = val; };
-          const setText = (id, val) => { const el = document.getElementById(id); if(el && val !== undefined) el.textContent = val; };
-
-          setText('mainTitle', t.mainTitle);
-          setText('sec1_title', t.sec1_title);
-          setHtml('sec1_desc', t.sec1_desc);
-
-          setText('sec2_title', t.sec2_title);
-          setHtml('sec2_p1', t.sec2_p1);
-          setHtml('sec2_p2', t.sec2_p2);
-          setHtml('sec2_p3', t.sec2_p3);
-
-          setText('sec3_title', t.sec3_title);
-          setHtml('sec3_p1', t.sec3_p1);
-          setHtml('sec3_p2', t.sec3_p2);
-          setHtml('sec3_p3', t.sec3_p3);
-          setHtml('sec3_bq', t.sec3_bq);
-
-          setText('sec4_title', t.sec4_title);
-          setHtml('sec4_tagline', t.sec4_tagline);
-          setHtml('sec4_p1', t.sec4_p1);
-          setHtml('sec4_p2', t.sec4_p2);
-          setHtml('sec4_p3', t.sec4_p3);
-          setHtml('sec4_p5', t.sec4_p5);
-          setHtml('sec4_bq', t.sec4_bq);
-
-          localStorage.setItem('lang', lang);
-          const btn = document.getElementById('langToggle');
-          if(btn){
-            btn.textContent = (lang === 'uk') ? 'EN' : 'UA';
-            btn.setAttribute('aria-label', 'Switch language to ' + (lang === 'uk' ? 'English' : 'Ukrainian'));
-          }
-        }
-
-        function ensureButton(){
-          var btn = document.getElementById('langToggle');
-          if(!btn){
-            btn = document.createElement('button');
-            btn.type = 'button';
-            btn.id = 'langToggle';
-            btn.style.cssText = 'position:fixed;z-index:9999;top:12px;right:12px;padding:6px 10px;background:rgba(255,255,255,0.85);color:#111;border-radius:4px;border:0;cursor:pointer;font:600 12px/1.2 -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Arial, sans-serif;box-shadow:0 1px 3px rgba(0,0,0,0.2)';
-            btn.addEventListener('click', function(e){
-              e.preventDefault();
-              const next = (getLang() === 'uk') ? 'en' : 'uk';
-              applyLang(next);
-            });
-            document.body.appendChild(btn);
-          }
-          btn.textContent = (getLang() === 'uk') ? 'EN' : 'UA';
-          btn.setAttribute('aria-label', 'Switch language to ' + (getLang() === 'uk' ? 'English' : 'Ukrainian'));
-        }
-
-        function initLang(){
-          ensureButton();
-          applyLang(getLang());
-        }
-
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', initLang);
-        } else {
-          initLang();
-        }
-
-        window.addEventListener('storage', function(e){
-          if(e.key === 'lang') applyLang(localStorage.getItem('lang') || 'en');
-        });
-      })();
-    </script>
 
   </body>
 </html>
