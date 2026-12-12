@@ -1,6 +1,7 @@
 (function () {
   const button = document.getElementById("langToggle");
   if (!button) return;
+  const interfaceRoot = document.querySelector("[data-updates-interface]") || document.documentElement;
 
   const labels = Array.from(document.querySelectorAll("[data-i18n-en]"), (element) => ({
     element,
@@ -30,7 +31,7 @@
 
   function applyLanguage(nextLanguage) {
     language = nextLanguage === "uk" ? "uk" : "en";
-    document.documentElement.lang = language;
+    interfaceRoot.lang = language;
     for (const label of labels) label.element.textContent = label[language];
     for (const placeholder of placeholders) {
       placeholder.element.setAttribute("placeholder", placeholder[language]);

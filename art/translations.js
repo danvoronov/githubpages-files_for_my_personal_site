@@ -127,7 +127,7 @@ window.artTranslations = {
       "Video record": "Відеозапис"
     },
     "visual": {
-      "ARTWORKS / Interdisciplinary Art | Dan Voronov": "Мистецтво / Візуальне мистецтво | Дан Воронов",
+      "ARTWORKS / Visual Art Archive | Dan Voronov": "Мистецтво / Архів візуальних робіт | Дан Воронов",
       "VISUAL": "ВІЗУАЛЬНЕ МИСТЕЦТВО",
       "My visual art": "Моє візуальне мистецтво",
       "Telegram bots reading \"In the homeless world\"": "Telegram-боти читають «У світі бездомних»",

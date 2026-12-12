@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const matter = require("gray-matter");
+const { Parser } = require("htmlparser2");
 const yaml = require("js-yaml");
 const { DateTime } = require("luxon");
 const MarkdownIt = require("markdown-it");
@@ -29,6 +30,7 @@ function headingId(text) {
 markdown.core.ruler.push("update_heading_ids", (state) => {
   const usedIds = new Set();
   for (const [index, token] of state.tokens.entries()) {
+    if (state.env?.updateContent && token.tag === "h1") token.tag = "h2";
     if (token.type !== "heading_open") continue;
     const heading = state.tokens[index + 1];
     const text = heading.children
@@ -278,8 +280,8 @@ function renderNoteEmbed(target, updatesBySlug, stack) {
   return [
     `<aside class="note-embed">`,
     `<p class="note-embed__label">Вкладений запис</p>`,
-    `<h2 class="note-embed__title"><a href="${embedded.url}">${escapeHtml(embedded.title)}</a></h2>`,
-    `<div class="note-embed__content">${embeddedHtml}</div>`,
+    `<h2 class="note-embed__title" lang="${escapeHtml(embedded.lang)}"><a href="${embedded.url}">${escapeHtml(embedded.title)}</a></h2>`,
+    `<div class="note-embed__content" lang="${escapeHtml(embedded.lang)}">${embeddedHtml}</div>`,
     `</aside>`
   ].join("");
 }
@@ -349,7 +351,17 @@ function renderUpdateMarkdown(rawContent, updatesBySlug, stack = []) {
     line = end;
   }
   parts.push(convertObsidian(lines.slice(line).join("\n")));
-  return markdown.render(parts.filter(Boolean).join("\n"));
+  return markdown.render(parts.filter(Boolean).join("\n"), { updateContent: true });
+}
+
+function extractLinks(html) {
+  const links = new Set();
+  new Parser({
+    onopentag(tag, { href }) {
+      if (tag === "a" && href) links.add(href);
+    }
+  }).end(html);
+  return [...links];
 }
 
 function stripMarkdown(rawContent) {
@@ -374,6 +386,17 @@ function buildExcerpt(rawContent, fallbackTitle) {
   }
 
   return `${source.slice(0, 217).trimEnd()}...`;
+}
+
+function updateLanguage(value, excerpt) {
+  if (typeof value === "string" && value.trim()) return value.trim();
+
+  // Older imports lack a language. Leave short or mixed text unlabelled.
+  const text = excerpt.replace(/https?:\/\/\S+/gi, "");
+  const ukrainian = /[іїєґ]/i.test(text);
+  const russian = /[ёыэъ]/i.test(text);
+  if (ukrainian === russian) return "";
+  return ukrainian ? "uk" : "ru";
 }
 
 function normalizeDisplayTitle(title) {
@@ -436,12 +459,15 @@ function loadUpdates() {
       const title = normalizeDisplayTitle(rawTitle);
       const date = normalizeUpdateDate(parsed.data.date, slug, filePath);
       const sanitizedContent = sanitizeUpdateContent(parsed.content);
+      const excerpt = buildExcerpt(sanitizedContent, title);
 
       return {
         slug,
         rawTitle,
         title,
         date,
+        lang: updateLanguage(parsed.data.lang, excerpt),
+        excerpt,
         updated: typeof parsed.data.updated === "string" ? parsed.data.updated : null,
         telegramId: parsed.data.telegram_id ?? null,
         mediaKind: parsed.data.media_kind || "text",
@@ -468,6 +494,7 @@ function loadUpdates() {
       ? {
           url: prevRecord.url,
           title: prevRecord.title,
+          lang: prevRecord.lang,
           date: prevRecord.date
         }
       : null;
@@ -485,7 +512,7 @@ function loadUpdates() {
       contentHtml,
       prevPost,
       nextPost,
-      excerpt: buildExcerpt(record.rawContent, record.title),
+      searchLinks: extractLinks(contentHtml),
       searchText: stripMarkdown(record.rawContent)
     };
   });

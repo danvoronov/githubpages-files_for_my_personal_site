@@ -97,7 +97,11 @@ function checkAttachments() {
     assert.ok(fs.statSync(path.join(output, expected.slice(1)), { throwIfNoEntry: false })?.isFile(), expected);
     assert.equal(links.length, 2, slug + " must link to the same PDF in the embed and the wiki-link.");
   }
-  console.log("Checked Updates PDF links and attachment files.");
+  assert.deepEqual(
+    fs.readFileSync(path.join(output, "updates/assets/dr2026.png")),
+    fs.readFileSync(path.join(output, "updates/assets/photos/dr2026.png"))
+  );
+  console.log("Checked Updates PDFs and the legacy URL of the birthday image.");
 }
 
 function checkExternalLinks() {
@@ -217,6 +221,54 @@ async function checkUpdatesLanguage(page, baseUrl) {
   console.log("Checked latest ten font sizes, Updates translations, search, and shared language persistence.");
 }
 
+async function checkUpdatesContinuity(page, baseUrl) {
+  const searchUrl = baseUrl + "/updates/search/";
+  const searchInput = page.locator("#updates-search-input");
+  const firstLego = "/updates/2026-09-29-16-17/";
+  const secondLego = "/updates/2026-11-28-12-52/";
+  const postBack = page.locator("[data-updates-post-back]");
+
+  await page.goto(searchUrl + "?q=rtatman");
+  await page.locator(`.update-card__link[href="${secondLego}"]`).click();
+  await page.waitForURL(baseUrl + secondLego);
+  assert.equal(await page.locator("article.prose").getAttribute("lang"), "ru");
+  await page.locator("#langToggle").click();
+  assert.equal(await page.locator("article.prose").getAttribute("lang"), "ru");
+  assert.equal(await page.locator("html").getAttribute("lang"), "ru");
+  assert.notEqual(await page.locator("body").getAttribute("lang"), "ru");
+
+  await postBack.click();
+  await page.waitForURL(searchUrl + "?q=rtatman");
+  await page.locator(".update-card").first().waitFor();
+  assert.equal(await searchInput.inputValue(), "rtatman");
+  await searchInput.press("Escape");
+  assert.equal(page.url(), searchUrl);
+  assert.equal(await searchInput.inputValue(), "");
+
+  const archivePage = baseUrl + "/updates/page/4/";
+  await page.goto(archivePage);
+  await page.locator(".updates-index-row > a").first().click();
+  await postBack.click();
+  await page.waitForURL(archivePage);
+
+  await page.goto(baseUrl + firstLego);
+  assert.equal(await page.locator(`article.prose a[href="${secondLego}"]`).count(), 1);
+  await page.goto(baseUrl + "/updates/2026-09-04-17-56/");
+  assert.equal(await page.locator('article.prose a[href="https://t.me/danvoronov"]').count(), 1);
+
+  await page.goto(baseUrl + "/updates/2026-07-29-19-36/");
+  const title = 'Дочитав книгу "Empathy: A History"';
+  assert.equal(await page.locator("article.prose h1").textContent(), title);
+  assert.equal(await page.title(), title + " | Dan Voronov");
+  assert.equal(await page.locator('meta[property="og:title"]').getAttribute("content"), await page.title());
+
+  const index = JSON.parse(readPage("updates/search.json"));
+  const imported = index.find(({ url }) => url === "/updates/2017-09-28-10-28/");
+  assert.ok(imported);
+  assert.equal(imported.tags.some((tag) => /^(?:telegram|telegram-export|year-\d{4})$/.test(tag)), false);
+  console.log("Checked Updates return paths, link search, article languages, and titles.");
+}
+
 async function checkStudied(page, baseUrl) {
   await page.goto(baseUrl + "/studied/");
   const category = page.locator("#category-filter");
@@ -244,7 +296,18 @@ async function checkStudied(page, baseUrl) {
   await page.locator("#grid").waitFor();
   assert.equal(await category.inputValue(), "bz");
   assert.equal(await year.inputValue(), "04");
-  console.log("Checked Studied filters across reload, browser back, and a legacy link.");
+
+  await page.goto(baseUrl + "/studied/");
+  const role = page.getByRole("button", { name: "Another worlds", exact: true });
+  await role.click();
+  assert.deepEqual(new URL(page.url()).searchParams.getAll("role"), [await role.getAttribute("id")]);
+  await page.reload();
+  await page.waitForFunction(() => document.querySelector("#infos")?.textContent.includes("Another worlds"));
+  assert.equal(await role.getAttribute("aria-pressed"), "true");
+  await page.goBack();
+  await page.waitForFunction(() => !document.querySelector("#infos")?.textContent.includes("Another worlds"));
+  assert.equal(await role.getAttribute("aria-pressed"), "false");
+  console.log("Checked Studied categories, years, roles, browser back, and a legacy link.");
 }
 
 async function checkRepairedLinks(page, baseUrl) {
@@ -257,6 +320,9 @@ async function checkRepairedLinks(page, baseUrl) {
     await page.goto(baseUrl + oldPath + suffix);
     await page.waitForURL(baseUrl + newPath + suffix);
   }
+
+  await page.goto(baseUrl + "/articles/index2009.html");
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), siteUrl + "/articles/index2009.html");
 
   await page.goto(baseUrl + "/ai/");
   const email = page.locator(".contact-note a");
@@ -297,6 +363,7 @@ async function checkInChromium() {
     await checkRss(page);
     await checkUpdates(page, baseUrl);
     await checkUpdatesLanguage(page, baseUrl);
+    await checkUpdatesContinuity(page, baseUrl);
     await checkStudied(page, baseUrl);
     await checkRepairedLinks(page, baseUrl);
   } finally {

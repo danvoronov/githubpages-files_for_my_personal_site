@@ -63,6 +63,10 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({
     "updates-md/updates/assets": "updates/assets"
   }, publicCopyOptions);
+  // Keep the URL published before the image moved into photos/.
+  eleventyConfig.addPassthroughCopy({
+    "updates-md/updates/assets/photos/dr2026.png": "updates/assets/dr2026.png"
+  });
   eleventyConfig.addPassthroughCopy({
     "eleventy/static/updates.css": "updates/styles.css"
   });

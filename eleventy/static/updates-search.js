@@ -18,11 +18,14 @@
   }
 
   function scorePost(post, query) {
+    const links = (post.links || []).join(" ").toLowerCase();
+    const tags = (post.tags || []).join(" ").toLowerCase();
     const haystack = [
       post.title,
       post.excerpt,
       post.content,
-      Array.isArray(post.tags) ? post.tags.join(" ") : ""
+      links,
+      tags
     ]
       .join(" ")
       .toLowerCase();
@@ -41,7 +44,7 @@
       score += 3;
     }
 
-    if (Array.isArray(post.tags) && post.tags.join(" ").toLowerCase().includes(query)) {
+    if (links.includes(query) || tags.includes(query)) {
       score += 2;
     }
 
@@ -69,8 +72,8 @@
               <time datetime="${escapeHtml(post.date)}">${escapeHtml(post.date.slice(0, 10))}</time>
               <span>${escapeHtml(post.mediaKind || text("опубліковано", "published"))}</span>
             </div>
-            <h2><a href="${escapeHtml(post.url)}">${escapeHtml(post.title)}</a></h2>
-            <p>${escapeHtml(post.excerpt || "")}</p>
+            <h2 lang="${escapeHtml(post.lang || "")}"><a href="${escapeHtml(post.url)}">${escapeHtml(post.title)}</a></h2>
+            <p lang="${escapeHtml(post.lang || "")}">${escapeHtml(post.excerpt || "")}</p>
             <a class="update-card__link" href="${escapeHtml(post.url)}">${text("Читати далі", "Read more")}</a>
           </article>
         `
@@ -129,7 +132,7 @@
     renderResults(visible, query, matches.length);
   }
 
-  input.addEventListener("input", function () {
+  function updateQuery() {
     const nextQuery = input.value.trim();
     const url = new URL(window.location.href);
 
@@ -141,6 +144,14 @@
 
     window.history.replaceState({}, "", url);
     runSearch(nextQuery);
+  }
+
+  input.addEventListener("input", updateQuery);
+  input.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !input.value) return;
+    event.preventDefault();
+    input.value = "";
+    updateQuery();
   });
 
   runSearch(initialQuery);

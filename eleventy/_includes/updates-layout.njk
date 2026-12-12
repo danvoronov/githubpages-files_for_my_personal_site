@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="{{ post.lang if post else 'uk' }}">
 <head>
   {% set pageTitle = post.title if post else title %}
   {% set pageDescription = post.excerpt if post else (description or site.updatesDescription) %}
   {% set pageRelativeUrl = post.url if post else page.url %}
   {% set canonicalUrl = pageRelativeUrl | absoluteUrl(site.url) %}
   {% set pageImage = (post.imageUrl if (post and post.imageUrl) else (site.image or "/dan-files/i/dan_doska_4site.jpg")) | absoluteUrl(site.url) %}
-  {% set siteTitle = ((pageTitle | htmlEscape | safe) ~ " | " ~ site.name) if pageTitle else site.name %}
+  {% set siteTitle = (pageTitle ~ " | " ~ site.name) if pageTitle else site.name %}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title{% if englishTitle %} data-i18n-en="{{ (englishTitle ~ ' | ' ~ site.name) | htmlEscape | safe }}"{% endif %}>{{ siteTitle }}</title>
@@ -42,7 +42,7 @@
   <link rel="stylesheet" href="/updates/styles.css">
   <script src="/updates/language.js" defer></script>
 </head>
-<body class="custom">
+<body class="custom"{% if post %} data-updates-interface lang="uk"{% endif %}>
   <button id="langToggle" type="button" aria-label="Switch language to English">EN</button>
   <div id="page-background"></div>
   <div id="page-content">

@@ -151,7 +151,8 @@ function redraw({ ch_cat, ch_yr, ch_rl, ch_txt, syncHistory = true, refreshRoleM
 
     const categoryName = s.cat ? cats_data[s.cat] : "Any category";
     const yearName = s.yr ? fullYear(Number(s.yr)) : "any year";
-    const roleName = s.rl.length === 1 ? $(".rl_active").text() : $(".act_btn").text();
+    const roleName = $(".act_btn").text() ||
+        $(".rl_active").map((_, button) => button.textContent).get().join(", ");
     $("#infos").text(categoryName + " · " + yearName + (roleName ? " · " + roleName : ""));
     $("#main").html(`<div id="srez" style="padding-bottom:20px"><div style="font-size:1.3em; padding-bottom:12px; font-weight: bold"><span style="color: #007272; font-size:1.3em">${fbooks.length}</span> ${fbooks.length === 1 ? "item" : "items"} found</div><div id="grid"></div></div>`)
 

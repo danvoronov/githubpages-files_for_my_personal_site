@@ -55,7 +55,7 @@ eleventyComputed:
         <span class="updates-index-separator" aria-hidden="true">&nbsp;</span>
         <time datetime="{{ post.date }}" class="updates-index-date">{{ postMonthDay }}</time>
         <span class="updates-index-separator" aria-hidden="true">&nbsp;</span>
-        <a href="{{ post.url }}">{{ post.title }}</a>
+        <a href="{{ post.url }}" lang="{{ post.lang }}">{{ post.title }}</a>
       </div>
     </li>
     {% endfor %}

@@ -13,6 +13,7 @@ function restoreFilters() {
     const category = params.get("cat");
     const year = params.get("yr") || "";
     const query = params.get("q") || "";
+    const roleIds = new Set(params.getAll("role"));
 
     s.cat = Object.hasOwn(cats_data, category)
         ? category
@@ -22,6 +23,15 @@ function restoreFilters() {
     s.fix = params.get("a") === "y" && s.yr ? "y" : s.cat ? "c" : s.yr ? "y" : "";
 
     clearRoles();
+    $("#filter").children().each(function () {
+        const row = $(this);
+        const roles = row.find(".roles");
+        const selected = roles.filter((_, button) => roleIds.has(button.id));
+        selected.addClass("rl_active").attr("aria-pressed", "true");
+        if (roles.length > 1 && selected.length === roles.length) {
+            row.find(".rl_btn").addClass("act_btn").attr("aria-pressed", "true");
+        }
+    });
     $("#flt_txt").val(query);
     redraw({ syncHistory: false, refreshRoleMatches: Boolean(s.q) });
 }
@@ -33,6 +43,8 @@ function setURL() {
         if (value) url.searchParams.set(name, value);
         else url.searchParams.delete(name);
     }
+    url.searchParams.delete("role");
+    for (const role of s.rl) url.searchParams.append("role", role);
     if (url.href !== location.href) history.pushState(null, "", url);
 }
 
