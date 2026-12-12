@@ -22,7 +22,8 @@ const publicSitePaths = [
   "ru",
   "startups",
   "studied",
-  "worldviews"
+  "worldviews",
+  "year-in-context"
 ];
 const updatesTheme = "ru/dan-wpdata/themes/dan-kiev-ua";
 const publicCopyOptions = {
