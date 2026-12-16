@@ -28,6 +28,25 @@
 
 <div id="scrlght">
 <div class="precont">
+  <h2>PERSONAL TOOLS</h2>
+  <div class="cont">
+    <div class="item" id="lego">
+      <h3>LEGO Catalog</h3>
+      <img src="../updates/assets/videos/mylegoapp.gif" width="552" height="295" alt="LEGO Catalog" decoding="async"
+           onerror="if (location.protocol === 'file:') { this.onerror = null; this.src = '../updates-md/updates/assets/videos/mylegoapp.gif'; }">
+      <p><span>2024–…</span> When I got back into LEGO, I wanted to see how the sets had changed since my childhood. I built a Windows app to browse sets by year, search the catalog and use spaced repetition.</p>
+      <p><a href="/updates/2026-11-28-12-52/">How I explored LEGO and built the catalog</a> (in Russian)</p>
+    </div>
+    <div class="item" id="values">
+      <h3>100 Personal Values</h3>
+      <img src="../dan-files/i/strp/values-board.png" width="552" height="322" alt="100 Personal Values · Дошка цінностей">
+      <p><span>2026</span> I made this board to sort out what matters most to me. You can drag 100 value cards into five columns, from “not important to me” to “most important to me”, and save the result as a PNG.</p>
+      <p><a href="https://apps.danvoronov.com/act_values/">Open the board</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="precont">
   <h2>CITY AND MAPS</h2>
  
   <div class='cont'>
@@ -135,7 +154,7 @@
       back: '&lt; back (ESC)',
       github: 'My GitHub',
       h1: 'My startups & projects',
-      h2: ['CITY AND MAPS', 'SELF-GROWTH', 'PSY TECH'],
+      h2: ['PERSONAL TOOLS', 'CITY AND MAPS', 'SELF-GROWTH', 'PSY TECH'],
       h3: cards.map(card => card.title.textContent),
       items: cards.map(card => card.paragraphs.map(paragraph => paragraph.innerHTML))
     },
@@ -144,8 +163,10 @@
       back: '← назад (ESC)',
       github: 'мій GitHub',
       h1: 'Мої стартапи та проєкти',
-      h2: ['МІСТО ТА МАПИ', 'САМОРОЗВИТОК', 'ПСИХОТЕХ'],
+      h2: ['ІНСТРУМЕНТИ ДЛЯ СЕБЕ', 'МІСТО ТА МАПИ', 'САМОРОЗВИТОК', 'ПСИХОТЕХ'],
       h3: [
+        'Каталог LEGO',
+        'Дошка 100 цінностей',
         'Тури Walkbots',
         'Навскрізь Києвом',
         'Карта фалафелю',
@@ -157,6 +178,14 @@
         'Калькулятор біоритмів'
       ],
       items: [
+        [
+          '<span>2024–…</span> Коли я знову захопився LEGO, мені стало цікаво, як змінилися набори з часів мого дитинства. Я написав програму для Windows, у якій можна переглядати набори за роками, шукати їх у каталозі й використовувати інтервальні повторення.',
+          '<a href="/updates/2026-11-28-12-52/">Як я досліджував LEGO і створив каталог</a> (російською)'
+        ],
+        [
+          '<span>2026</span> Я зробив цю дошку, щоб розібратися, що для мене найважливіше. На ній можна розкласти 100 карток цінностей у п’ять колонок від «Не важливо для мене» до «Найважливіше для мене» і зберегти результат у PNG.',
+          '<a href="https://apps.danvoronov.com/act_values/">Відкрити дошку</a>'
+        ],
         [
           '<span>2019–25</span> Telegram-боти, які використовують live location, щоб розповідати занурювальні історії на місцевості.',
           'Перша історія — окупація Києва та трагедія Бабиного Яру під час Другої світової: 40+ точок, 15 км.',
